@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "prlegacy:block/ic_workbench_bottom",
+    "east": "prlegacy:block/ic_workbench_side_empty",
+    "north": "prlegacy:block/ic_workbench_front_empty",
+    "particle": "prlegacy:block/ic_workbench_front_empty",
+    "south": "prlegacy:block/ic_workbench_front_empty",
+    "up": "prlegacy:block/ic_workbench_top_empty",
+    "west": "prlegacy:block/ic_workbench_side_empty"
+  }
+}

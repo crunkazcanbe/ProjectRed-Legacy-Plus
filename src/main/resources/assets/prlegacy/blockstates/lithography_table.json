@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "rotation=0,working=false": {
+      "model": "prlegacy:lithography_table_state1"
+    },
+    "rotation=0,working=true": {
+      "model": "prlegacy:lithography_table_state2"
+    },
+    "rotation=1,working=false": {
+      "model": "prlegacy:lithography_table_state1",
+      "y": 90
+    },
+    "rotation=1,working=true": {
+      "model": "prlegacy:lithography_table_state2",
+      "y": 90
+    },
+    "rotation=2,working=false": {
+      "model": "prlegacy:lithography_table_state1",
+      "y": 180
+    },
+    "rotation=2,working=true": {
+      "model": "prlegacy:lithography_table_state2",
+      "y": 180
+    },
+    "rotation=3,working=false": {
+      "model": "prlegacy:lithography_table_state1",
+      "y": 270
+    },
+    "rotation=3,working=true": {
+      "model": "prlegacy:lithography_table_state2",
+      "y": 270
+    }
+  }
+}

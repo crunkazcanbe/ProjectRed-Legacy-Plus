@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "sss",
+    "wbw",
+    "www"
+  ],
+  "key": {
+    "s": {
+      "type": "forge:ore_dict",
+      "ore": "stone"
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    },
+    "b": {
+      "item": "prlegacy:ic_blueprint"
+    }
+  },
+  "result": {
+    "item": "prlegacy:ic_workbench",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "blueprint=false": {
+      "model": "prlegacy:ic_workbench_empty"
+    },
+    "blueprint=true": {
+      "model": "prlegacy:ic_workbench"
+    }
+  }
+}

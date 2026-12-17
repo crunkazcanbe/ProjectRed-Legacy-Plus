@@ -1,0 +1,37 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "gtg",
+    "sps",
+    "wbw"
+  ],
+  "key": {
+    "g": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "t": {
+      "type": "forge:ore_dict",
+      "ore": "gemSapphire"
+    },
+    "s": {
+      "type": "forge:ore_dict",
+      "ore": "stone"
+    },
+    "p": {
+      "item": "prlegacy:blank_photomask"
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    },
+    "b": {
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrotineAlloy"
+    }
+  },
+  "result": {
+    "item": "prlegacy:plotting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "gtg",
+    "ppp",
+    "wbw"
+  ],
+  "key": {
+    "g": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "t": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "p": {
+      "item": "projectred-core:resource_item",
+      "data": 0
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    },
+    "b": {
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrotineAlloy"
+    }
+  },
+  "result": {
+    "item": "prlegacy:packaging_table",
+    "count": 1
+  }
+}

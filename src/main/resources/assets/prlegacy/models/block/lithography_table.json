@@ -1,0 +1,11 @@
+{
+  "parent": "prlegacy:block/domed_machine",
+  "textures": {
+    "down": "prlegacy:block/lithography_table_bottom",
+    "east": "prlegacy:block/lithography_table_side",
+    "north": "prlegacy:block/lithography_table_front_0",
+    "south": "prlegacy:block/lithography_table_side",
+    "up": "prlegacy:block/lithography_table_top",
+    "west": "prlegacy:block/lithography_table_side"
+  }
+}

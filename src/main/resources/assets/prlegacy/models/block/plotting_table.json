@@ -1,0 +1,11 @@
+{
+  "parent": "prlegacy:block/domed_machine",
+  "textures": {
+    "down": "prlegacy:block/plotting_table_bottom",
+    "east": "prlegacy:block/plotting_table_side",
+    "north": "prlegacy:block/plotting_table_front_0",
+    "south": "prlegacy:block/plotting_table_side",
+    "up": "prlegacy:block/plotting_table_top",
+    "west": "prlegacy:block/plotting_table_side"
+  }
+}

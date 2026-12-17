@@ -1,0 +1,67 @@
+package com.dogpound.prlegacy.fabrication.engine.gates;
+
+import codechicken.lib.vec.*;
+import com.dogpound.prlegacy.fabrication.editor.ICWorkbenchEditor;
+import com.dogpound.prlegacy.fabrication.editor.tools.InteractionZone;
+import com.dogpound.prlegacy.fabrication.editor.tools.SimpleInteractionZone;
+import com.dogpound.prlegacy.fabrication.engine.ICInterfaceType;
+import com.dogpound.prlegacy.compat.Component;
+
+import java.util.List;
+
+import static com.dogpound.prlegacy.fabrication.init.FabricationUnlocal.*;
+
+public class RedstoneIOGateTile extends SingleBitIOGateTile {
+
+    private static final Cuboid6[] INPUT_TOGGLE_ZONE_BOUNDS = new Cuboid6[4];
+    private static final Cuboid6[] DIR_ZONE_BOUNDS = new Cuboid6[4];
+
+    static {
+        for (int r = 0; r < 4; r++) {
+            Transformation t = new Scale(1/16D).with(Rotation.quarterRotations[r].at(Vector3.center));
+            INPUT_TOGGLE_ZONE_BOUNDS[r] = new Cuboid6(1, 2, 0, 15, 3, 3).apply(t);       // Toggle state of IO register
+            DIR_ZONE_BOUNDS[r]          = new Cuboid6(6, 2, 8, 10, 4, 12).apply(t);      // Toggle IO direction
+        }
+    }
+
+    public RedstoneIOGateTile() {
+        super(ICGateTileType.REDSTONE_IO);
+    }
+
+    @Override
+    public ICInterfaceType getInterfaceType() {
+        return ICInterfaceType.REDSTONE;
+    }
+
+    //region BaseTile overrides
+    @Override
+    public void buildInteractionZoneList(List<InteractionZone> zones) {
+        super.buildInteractionZoneList(zones);
+
+        // For toggling input to simulation
+        zones.add(new SimpleInteractionZone.Builder()
+                .bounds(() -> INPUT_TOGGLE_ZONE_BOUNDS[getRotation()])
+                .leftClickAction(this::toggleWorldInput)
+                .tooltip(toolTip -> {
+                    toolTip.add(Component.translatable(isInputIOMode() ? UL_IO_RS_INPUT : UL_IO_RS_OUTPUT)
+                            .append(Component.literal(": ")
+                            .append(Component.translatable(((getState() & 0x44) != 0 ? UL_IO_LEVEL_HIGH : UL_IO_LEVEL_LOW))))
+                            .withStyle(ICWorkbenchEditor.UNIFORM_GRAY));
+                })
+                .build());
+
+        // For toggling input/output direction
+        zones.add(new SimpleInteractionZone.Builder()
+                .bounds(() -> DIR_ZONE_BOUNDS[getRotation()])
+                .leftClickAction(this::toggleDirection)
+                .tooltip(toolTip -> {
+                    toolTip.add(Component.translatable(UL_IO_DIRECTION)
+                            .append(Component.literal(": "))
+                            .append(Component.translatable((isInputIOMode() ? UL_IO_DIR_INPUT : UL_IO_DIR_OUTPUT)))
+                            .withStyle(ICWorkbenchEditor.UNIFORM_GRAY));
+                })
+                .build());
+    }
+    //endregion
+
+}
